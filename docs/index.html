@@ -1,0 +1,1265 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Bridger Hub — Home Phone &amp; Smart Display for Android</title>
+  <meta name="description" content="Turn a dedicated Android phone and Bluetooth Link2Cell cordless handsets into a 24/7 smart countertop home-phone hub and Google Voice bridge." />
+  <link rel="icon" type="image/svg+xml" href="assets/logo.svg" />
+  <style>
+    :root {
+      --plum-deep: #320224;
+      --bg: #120B10;
+      --bg-elevated: #1C1219;
+      --bg-tile: #261922;
+      --border: #362331;
+      --peach: #FDB689;
+      --peach-soft: #FFE0CC;
+      --coral: #FC5C4F;
+      --gold: #FED13F;
+      --plum-container: #481B34;
+      --text: #F7EEF2;
+      --text-muted: #B69EAD;
+      --text-dim: #826B7A;
+      --green: #6EE7A8;
+      --green-bg: #103A24;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Inter, Helvetica, Arial, sans-serif;
+      background:
+        radial-gradient(900px 520px at 50% -80px, rgba(252, 92, 79, 0.16), transparent 65%),
+        radial-gradient(700px 460px at 85% 15%, rgba(253, 182, 137, 0.10), transparent 60%),
+        var(--bg);
+      color: var(--text);
+      line-height: 1.6;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    a {
+      color: inherit;
+      text-decoration: none;
+    }
+
+    .wrap {
+      max-width: 1120px;
+      margin: 0 auto;
+      padding: 0 24px;
+    }
+
+    /* Nav */
+    header {
+      position: sticky;
+      top: 0;
+      z-index: 40;
+      backdrop-filter: blur(16px);
+      -webkit-backdrop-filter: blur(16px);
+      background: rgba(18, 11, 16, 0.78);
+      border-bottom: 1px solid rgba(54, 35, 49, 0.7);
+    }
+
+    .nav-inner {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      height: 68px;
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      font-weight: 700;
+      font-size: 1.12rem;
+      letter-spacing: -0.01em;
+    }
+
+    .brand img {
+      width: 36px;
+      height: 36px;
+      border-radius: 9px;
+      box-shadow: 0 4px 16px rgba(50, 2, 36, 0.65);
+    }
+
+    .nav-links {
+      display: flex;
+      align-items: center;
+      gap: 24px;
+      font-size: 0.92rem;
+      color: var(--text-muted);
+    }
+
+    .nav-links a:hover {
+      color: var(--peach);
+    }
+
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      font-weight: 700;
+      font-size: 0.94rem;
+      border-radius: 999px;
+      padding: 12px 22px;
+      border: 1px solid transparent;
+      cursor: pointer;
+      transition: transform 0.15s ease, background 0.15s ease, border-color 0.15s ease;
+    }
+
+    .btn:active {
+      transform: scale(0.98);
+    }
+
+    .btn-primary {
+      background: var(--peach);
+      color: var(--plum-deep);
+      box-shadow: 0 8px 28px rgba(253, 182, 137, 0.22);
+    }
+
+    .btn-primary:hover {
+      background: #ffc59f;
+      transform: translateY(-1px);
+    }
+
+    .btn-tonal {
+      background: var(--plum-container);
+      color: var(--peach-soft);
+      border-color: rgba(253, 182, 137, 0.18);
+    }
+
+    .btn-tonal:hover {
+      background: #582140;
+      transform: translateY(-1px);
+    }
+
+    .btn-sm {
+      padding: 8px 16px;
+      font-size: 0.85rem;
+    }
+
+    /* Hero */
+    .hero {
+      padding: 72px 0 56px;
+      text-align: center;
+    }
+
+    .eyebrow {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      background: rgba(72, 27, 52, 0.65);
+      border: 1px solid rgba(253, 182, 137, 0.24);
+      color: var(--peach);
+      font-size: 0.82rem;
+      font-weight: 600;
+      padding: 6px 14px;
+      border-radius: 999px;
+      margin-bottom: 22px;
+    }
+
+    .eyebrow-dot {
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+      background: var(--green);
+      box-shadow: 0 0 8px var(--green);
+    }
+
+    h1 {
+      font-size: clamp(2.3rem, 5.2vw, 3.85rem);
+      font-weight: 800;
+      letter-spacing: -0.035em;
+      line-height: 1.08;
+      max-width: 820px;
+      margin: 0 auto 20px;
+    }
+
+    .gradient-text {
+      background: linear-gradient(95deg, var(--peach) 0%, var(--coral) 55%, var(--gold) 100%);
+      -webkit-background-clip: text;
+      background-clip: text;
+      color: transparent;
+    }
+
+    .hero-sub {
+      font-size: clamp(1.02rem, 1.8vw, 1.2rem);
+      color: var(--text-muted);
+      max-width: 680px;
+      margin: 0 auto 32px;
+    }
+
+    .hero-actions {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 12px;
+      margin-bottom: 52px;
+    }
+
+    /* Interactive AMOLED Hub Mockup */
+    .device-stage {
+      max-width: 860px;
+      margin: 0 auto;
+    }
+
+    .phone-bezel {
+      position: relative;
+      background: #0a0a0c;
+      border-radius: 38px;
+      padding: 14px;
+      border: 2px solid #2b2229;
+      box-shadow:
+        0 32px 80px rgba(0, 0, 0, 0.72),
+        0 0 0 1px rgba(253, 182, 137, 0.1),
+        0 20px 60px rgba(252, 92, 79, 0.12);
+      transition: max-width 0.35s ease;
+      margin: 0 auto;
+    }
+
+    .phone-bezel.portrait {
+      max-width: 370px;
+    }
+
+    .phone-screen {
+      position: relative;
+      background: #000000;
+      border-radius: 26px;
+      overflow: hidden;
+      min-height: 360px;
+      user-select: none;
+      text-align: left;
+    }
+
+    .phone-bezel.portrait .phone-screen {
+      min-height: 610px;
+    }
+
+    .hub-pulse-border {
+      position: absolute;
+      inset: 6px;
+      border-radius: 22px;
+      border: 3.5px solid var(--hub-stroke, #F59E0B);
+      pointer-events: none;
+      animation: hubPulse 2.4s ease-in-out infinite alternate;
+      transition: opacity 0.3s ease, border-color 0.25s ease;
+    }
+
+    @keyframes hubPulse {
+      from { opacity: 0.18; }
+      to { opacity: 0.95; }
+    }
+
+    .hub-content {
+      position: relative;
+      z-index: 2;
+      display: flex;
+      align-items: center;
+      gap: 24px;
+      padding: 28px 34px;
+      min-height: 360px;
+      transition: opacity 0.28s ease;
+    }
+
+    .hub-content.flipped {
+      flex-direction: row-reverse;
+    }
+
+    .phone-bezel.portrait .hub-content {
+      flex-direction: column;
+      justify-content: space-between;
+      text-align: center;
+      padding: 30px 22px 24px;
+      min-height: 610px;
+    }
+
+    .phone-bezel.portrait .hub-content.flipped {
+      flex-direction: column-reverse;
+    }
+
+    .hub-clock-col {
+      flex: 1.4;
+      display: flex;
+      flex-direction: column;
+      align-items: flex-start;
+    }
+
+    .hub-content.flipped .hub-clock-col {
+      align-items: flex-end;
+      text-align: right;
+    }
+
+    .phone-bezel.portrait .hub-clock-col,
+    .phone-bezel.portrait .hub-content.flipped .hub-clock-col {
+      align-items: center;
+      text-align: center;
+      flex: 0 0 auto;
+    }
+
+    .hub-status {
+      color: #6B7F91;
+      font-size: 0.85rem;
+      font-weight: 700;
+      margin-bottom: 6px;
+    }
+
+    .hub-time-row {
+      display: flex;
+      align-items: baseline;
+      gap: 8px;
+      line-height: 1;
+    }
+
+    .hub-time {
+      font-size: clamp(3.8rem, 7.5vw, 5.8rem);
+      font-weight: 200;
+      letter-spacing: -0.04em;
+      color: #CBD5E1;
+      font-variant-numeric: tabular-nums;
+    }
+
+    .hub-ampm {
+      font-size: 1.45rem;
+      font-weight: 500;
+      color: #6B7F91;
+    }
+
+    .hub-date {
+      font-size: 1.5rem;
+      color: #94A3B8;
+      margin-top: 6px;
+    }
+
+    .hub-weather-btn {
+      margin-top: 10px;
+      cursor: pointer;
+      padding: 6px 10px;
+      margin-left: -10px;
+      border-radius: 12px;
+      transition: background 0.15s ease;
+    }
+
+    .hub-content.flipped .hub-weather-btn {
+      margin-left: 0;
+      margin-right: -10px;
+    }
+
+    .phone-bezel.portrait .hub-weather-btn {
+      margin-left: 0;
+      margin-right: 0;
+    }
+
+    .hub-weather-btn:hover {
+      background: rgba(92, 180, 223, 0.1);
+    }
+
+    .hub-weather-main {
+      font-size: 1.45rem;
+      font-weight: 600;
+      color: #5CB4DF;
+    }
+
+    .hub-weather-sub {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      margin-top: 4px;
+      font-size: 0.88rem;
+      color: #7D91A3;
+      flex-wrap: wrap;
+    }
+
+    .hub-content.flipped .hub-weather-sub {
+      justify-content: flex-end;
+    }
+
+    .phone-bezel.portrait .hub-weather-sub {
+      justify-content: center;
+    }
+
+    .sun-inline {
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+    }
+
+    .hub-hint {
+      margin-top: 12px;
+      font-size: 0.72rem;
+      color: #3A4A58;
+    }
+
+    .hub-tiles-col {
+      flex: 0.95;
+      width: 100%;
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+    }
+
+    .phone-bezel.portrait .hub-tiles-col {
+      flex-direction: row;
+      flex: 0 0 auto;
+    }
+
+    .hub-tile {
+      flex: 1;
+      border-radius: 20px;
+      padding: 20px 14px;
+      text-align: center;
+      cursor: pointer;
+      transition: transform 0.15s ease, filter 0.15s ease;
+    }
+
+    .hub-tile:hover {
+      transform: scale(1.015);
+      filter: brightness(1.08);
+    }
+
+    .hub-tile.vm {
+      background: var(--hub-fill, #3D2004);
+      border: 2px solid var(--hub-stroke, #F59E0B);
+    }
+
+    .hub-tile.idle {
+      background: #10171F;
+      border: 1.5px solid #1E2C38;
+    }
+
+    .hub-tile-count {
+      font-size: 2.8rem;
+      font-weight: 600;
+      line-height: 1.05;
+    }
+
+    .hub-tile.vm .hub-tile-count {
+      color: var(--hub-count, #FCD34D);
+    }
+
+    .hub-tile.idle .hub-tile-count {
+      color: #64748B;
+    }
+
+    .hub-tile-label {
+      font-size: 0.76rem;
+      font-weight: 800;
+      letter-spacing: 0.05em;
+      margin-top: 4px;
+    }
+
+    .hub-tile.vm .hub-tile-label {
+      color: var(--hub-label, #FDE68A);
+    }
+
+    .hub-tile.idle .hub-tile-label {
+      color: #64748B;
+    }
+
+    .hub-tile-preview {
+      font-size: 0.8rem;
+      margin-top: 4px;
+      color: var(--hub-label, #FDE68A);
+      opacity: 0.9;
+    }
+
+    /* Night Mode State */
+    .phone-screen.night-mode .hub-content {
+      opacity: 0.48 !important;
+    }
+
+    .phone-screen.night-mode .hub-pulse-border {
+      animation: none;
+      opacity: 0 !important;
+    }
+
+    /* Interactive In-Hub Overlay */
+    .hub-overlay {
+      position: absolute;
+      inset: 0;
+      z-index: 12;
+      background: rgba(0, 0, 0, 0.9);
+      padding: 18px;
+      display: none;
+      flex-direction: column;
+    }
+
+    .hub-overlay.open {
+      display: flex;
+    }
+
+    .hub-overlay-card {
+      flex: 1;
+      background: #0D131A;
+      border-radius: 18px;
+      border: 2px solid var(--overlay-stroke, #F59E0B);
+      padding: 16px 18px;
+      display: flex;
+      flex-direction: column;
+      overflow-y: auto;
+    }
+
+    .hub-overlay-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      margin-bottom: 12px;
+    }
+
+    .hub-overlay-title {
+      font-weight: 800;
+      font-size: 1rem;
+      letter-spacing: 0.03em;
+    }
+
+    .overlay-close {
+      background: #1F2937;
+      color: #F8FAFC;
+      border: none;
+      border-radius: 999px;
+      padding: 6px 14px;
+      font-weight: 700;
+      font-size: 0.78rem;
+      cursor: pointer;
+    }
+
+    .vm-item {
+      background: #131B24;
+      border: 1px solid #22303F;
+      border-radius: 14px;
+      padding: 14px;
+    }
+
+    .vm-item-top {
+      display: flex;
+      justify-content: space-between;
+      font-weight: 700;
+      color: #F8FAFC;
+      font-size: 0.96rem;
+    }
+
+    .vm-item-phone {
+      font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+      color: #7DD3FC;
+      font-size: 0.82rem;
+      margin-top: 2px;
+    }
+
+    .vm-item-body {
+      color: #CBD5E1;
+      font-size: 0.88rem;
+      margin-top: 8px;
+    }
+
+    .forecast-strip {
+      display: grid;
+      grid-template-columns: repeat(6, 1fr);
+      gap: 8px;
+      margin: 12px 0;
+    }
+
+    .phone-bezel.portrait .forecast-strip {
+      grid-template-columns: repeat(3, 1fr);
+    }
+
+    .f-slot {
+      background: #131D27;
+      border: 1px solid #1E2D3A;
+      border-radius: 12px;
+      padding: 8px 4px;
+      text-align: center;
+      font-size: 0.76rem;
+    }
+
+    .f-slot .f-t { color: #94A3B8; }
+    .f-slot .f-i { font-size: 1.15rem; margin: 3px 0; }
+    .f-slot .f-v { font-weight: 700; color: #F8FAFC; font-size: 0.86rem; }
+
+    .f-daily {
+      display: grid;
+      gap: 6px;
+      font-size: 0.84rem;
+      color: #CBD5E1;
+    }
+
+    .f-day-row {
+      display: flex;
+      justify-content: space-between;
+      padding: 6px 0;
+      border-bottom: 1px solid #1E293B;
+    }
+
+    .f-day-row:last-child { border-bottom: none; }
+
+    /* Interactive Demo Controls */
+    .demo-controls {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      margin-top: 20px;
+    }
+
+    .demo-pill {
+      background: var(--bg-elevated);
+      border: 1px solid var(--border);
+      color: var(--text-muted);
+      font-size: 0.8rem;
+      font-weight: 600;
+      padding: 7px 14px;
+      border-radius: 999px;
+      cursor: pointer;
+      transition: all 0.15s ease;
+    }
+
+    .demo-pill:hover {
+      border-color: var(--peach);
+      color: var(--peach);
+    }
+
+    .demo-pill.active {
+      background: var(--plum-container);
+      border-color: var(--peach);
+      color: var(--peach-soft);
+    }
+
+    .demo-caption {
+      margin-top: 10px;
+      font-size: 0.82rem;
+      color: var(--text-dim);
+    }
+
+    /* Sections */
+    section {
+      padding: 76px 0;
+    }
+
+    .section-head {
+      text-align: center;
+      max-width: 660px;
+      margin: 0 auto 48px;
+    }
+
+    .section-kicker {
+      color: var(--peach);
+      font-size: 0.8rem;
+      font-weight: 800;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      margin-bottom: 10px;
+    }
+
+    h2 {
+      font-size: clamp(1.75rem, 3.4vw, 2.5rem);
+      font-weight: 800;
+      letter-spacing: -0.025em;
+      line-height: 1.15;
+      margin-bottom: 12px;
+    }
+
+    .section-head p {
+      color: var(--text-muted);
+      font-size: 1.02rem;
+    }
+
+    /* How it works */
+    .steps-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 18px;
+    }
+
+    .step-card {
+      background: var(--bg-elevated);
+      border: 1px solid var(--border);
+      border-radius: 22px;
+      padding: 26px;
+    }
+
+    .step-num {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      width: 34px;
+      height: 34px;
+      border-radius: 10px;
+      background: var(--plum-container);
+      color: var(--peach);
+      font-weight: 800;
+      font-size: 0.92rem;
+      margin-bottom: 16px;
+    }
+
+    .step-card h3 {
+      font-size: 1.12rem;
+      margin-bottom: 8px;
+    }
+
+    .step-card p {
+      color: var(--text-muted);
+      font-size: 0.93rem;
+    }
+
+    /* Feature Bento */
+    .bento {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 18px;
+    }
+
+    .card {
+      background: var(--bg-elevated);
+      border: 1px solid var(--border);
+      border-radius: 22px;
+      padding: 26px;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      transition: border-color 0.2s ease, transform 0.2s ease;
+    }
+
+    .card:hover {
+      border-color: rgba(253, 182, 137, 0.35);
+      transform: translateY(-2px);
+    }
+
+    .card.span-2 {
+      grid-column: span 2;
+    }
+
+    .card-icon {
+      width: 42px;
+      height: 42px;
+      border-radius: 12px;
+      background: var(--plum-container);
+      color: var(--peach);
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 1.25rem;
+      margin-bottom: 4px;
+    }
+
+    .card h3 {
+      font-size: 1.14rem;
+      font-weight: 700;
+    }
+
+    .card p {
+      color: var(--text-muted);
+      font-size: 0.93rem;
+    }
+
+    .tag-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-top: 8px;
+    }
+
+    .tag {
+      background: var(--bg-tile);
+      border: 1px solid var(--border);
+      color: var(--peach-soft);
+      font-size: 0.76rem;
+      font-weight: 600;
+      padding: 4px 10px;
+      border-radius: 999px;
+    }
+
+    /* Specs strip */
+    .specs-bar {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 14px;
+      background: linear-gradient(135deg, rgba(50, 2, 36, 0.7), rgba(28, 18, 25, 0.95));
+      border: 1px solid rgba(253, 182, 137, 0.2);
+      border-radius: 24px;
+      padding: 28px;
+      text-align: center;
+    }
+
+    .spec-val {
+      font-size: 1.65rem;
+      font-weight: 800;
+      color: var(--peach);
+      letter-spacing: -0.02em;
+    }
+
+    .spec-lbl {
+      font-size: 0.84rem;
+      color: var(--text-muted);
+      margin-top: 4px;
+    }
+
+    /* Footer */
+    footer {
+      border-top: 1px solid var(--border);
+      padding: 40px 0 56px;
+      color: var(--text-dim);
+      font-size: 0.88rem;
+    }
+
+    .footer-inner {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+    }
+
+    @media (max-width: 860px) {
+      .steps-grid, .bento { grid-template-columns: 1fr; }
+      .card.span-2 { grid-column: span 1; }
+      .specs-bar { grid-template-columns: repeat(2, 1fr); }
+      .nav-links { display: none; }
+      .hub-content { flex-direction: column; text-align: center; }
+      .hub-clock-col { align-items: center; }
+      .hub-tiles-col { flex-direction: row; }
+    }
+  </style>
+</head>
+<body>
+
+  <header>
+    <div class="wrap nav-inner">
+      <a href="#" class="brand">
+        <img src="assets/logo.svg" alt="Bridger Hub" />
+        <span>Bridger Hub</span>
+      </a>
+      <nav class="nav-links">
+        <a href="#preview">Live Preview</a>
+        <a href="#how-it-works">How It Works</a>
+        <a href="#features">Features</a>
+        <a href="#privacy">Privacy &amp; Specs</a>
+      </nav>
+      <a class="btn btn-primary btn-sm" href="https://github.com/warnellw/bridger-hub/releases/tag/v1.0.0" target="_blank" rel="noopener">
+        Download v1.0.0
+      </a>
+    </div>
+  </header>
+
+  <main>
+    <!-- Hero -->
+    <section class="hero" id="preview">
+      <div class="wrap">
+        <div class="eyebrow">
+          <span class="eyebrow-dot"></span>
+          Bridger Hub v1.0.0 · Pure Kotlin · Android 14+
+        </div>
+        <h1>
+          Your cordless home phone,<br />
+          <span class="gradient-text">upgraded into a smart hub.</span>
+        </h1>
+        <p class="hero-sub">
+          Turn a spare Android phone and any Bluetooth Link2Cell cordless base station into a
+          24/7 countertop smart display &amp; seamless Google Voice landline bridge—with zero monthly fees,
+          zero cloud tracking, and built-in AMOLED burn-in protection.
+        </p>
+        <div class="hero-actions">
+          <a class="btn btn-primary" href="https://github.com/warnellw/bridger-hub/releases/tag/v1.0.0" target="_blank" rel="noopener">
+            Get Bridger Hub v1.0.0
+          </a>
+          <a class="btn btn-tonal" href="https://github.com/warnellw/bridger-hub" target="_blank" rel="noopener">
+            View on GitHub
+          </a>
+        </div>
+
+        <!-- Live Interactive Hub Display Mockup -->
+        <div class="device-stage">
+          <div class="phone-bezel" id="phoneBezel">
+            <div class="phone-screen" id="phoneScreen">
+              <div class="hub-pulse-border" id="pulseBorder"></div>
+
+              <div class="hub-content" id="hubContent">
+                <div class="hub-clock-col">
+                  <div class="hub-status" id="hubStatus">KX-TG76 · Wi-Fi Online</div>
+                  <div class="hub-time-row">
+                    <span class="hub-time" id="hubTime">12:30</span>
+                    <span class="hub-ampm" id="hubAmPm">PM</span>
+                  </div>
+                  <div class="hub-date" id="hubDate">Sun, Dec 20</div>
+
+                  <div class="hub-weather-btn" id="weatherBtn" title="Click to open Forecast Overlay">
+                    <div class="hub-weather-main">☁ 42°F · Cloudy</div>
+                    <div class="hub-weather-sub">
+                      <span>42° / 32°</span>
+                      <span>·</span>
+                      <span class="sun-inline">
+                        <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="#FBBF24" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                          <path d="M3 19h18M7 19a5 5 0 0 1 10 0M5.6 12.8L7 14.2M18.4 12.8L17 14.2M12 11V4M8.8 7.2L12 4l3.2 3.2"/>
+                        </svg>
+                        8:04 AM
+                      </span>
+                      <span class="sun-inline">
+                        <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="#FB923C" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                          <path d="M3 19h18M7 19a5 5 0 0 1 10 0M5.6 12.8L7 14.2M18.4 12.8L17 14.2M12 4v7M8.8 7.8L12 11l3.2-3.2"/>
+                        </svg>
+                        5:06 PM
+                      </span>
+                    </div>
+                  </div>
+
+                  <div class="hub-hint">Tap weather or voicemail tile to preview overlays</div>
+                </div>
+
+                <div class="hub-tiles-col">
+                  <div class="hub-tile vm" id="vmTile" title="Click to preview Voicemail Overlay">
+                    <div class="hub-tile-count">1</div>
+                    <div class="hub-tile-label">NEW VOICEMAIL</div>
+                    <div class="hub-tile-preview">Mom</div>
+                  </div>
+                  <div class="hub-tile idle" id="missedTile">
+                    <div class="hub-tile-count">0</div>
+                    <div class="hub-tile-label">MISSED CALLS</div>
+                  </div>
+                </div>
+              </div>
+
+              <!-- In-Hub Overlay (Voicemail or Weather) -->
+              <div class="hub-overlay" id="hubOverlay">
+                <div class="hub-overlay-card" id="overlayCard">
+                  <div class="hub-overlay-head">
+                    <div class="hub-overlay-title" id="overlayTitle">VOICEMAILS (1)</div>
+                    <button class="overlay-close" id="overlayClose">Close</button>
+                  </div>
+                  <div id="overlayBody"></div>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <div class="demo-controls">
+            <button class="demo-pill" id="btnOrient">Switch to Portrait</button>
+            <button class="demo-pill" id="btnFlip">Flip Layout (OLED)</button>
+            <button class="demo-pill active" data-accent="amber">Amber</button>
+            <button class="demo-pill" data-accent="coral">Coral</button>
+            <button class="demo-pill" data-accent="cyan">Cyan</button>
+            <button class="demo-pill" id="btnNight">Night Mode</button>
+          </div>
+          <div class="demo-caption">
+            Interactive simulation of the real AMOLED Screen Saver — click the clock's weather line or Voicemail tile above.
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- How It Works -->
+    <section id="how-it-works">
+      <div class="wrap">
+        <div class="section-head">
+          <div class="section-kicker">How It Works</div>
+          <h2>Keep the cordless handsets you love. Ditch the landline bill.</h2>
+          <p>
+            Give a retired Pixel or Android phone a permanent home on a charging stand next to your
+            Panasonic Link2Cell base station.
+          </p>
+        </div>
+
+        <div class="steps-grid">
+          <div class="step-card">
+            <div class="step-num">1</div>
+            <h3>Pair your cordless base station</h3>
+            <p>
+              Connect your SIM-less Android phone to a Bluetooth Link2Cell base station (like Panasonic KX-TG)
+              over Bluetooth HFP and sign into Google Voice on Wi-Fi.
+            </p>
+          </div>
+          <div class="step-card">
+            <div class="step-num">2</div>
+            <h3>Pick up any handset &amp; dial</h3>
+            <p>
+              Dial any 7- or 10-digit number—or your own custom short codes—from any cordless handset in the house.
+              Bridger Hub wakes the phone and seamlessly routes the call straight into Google Voice.
+            </p>
+          </div>
+          <div class="step-card">
+            <div class="step-num">3</div>
+            <h3>Glanceable countertop smart hub</h3>
+            <p>
+              While plugged in, Android's built-in Screen Saver launches Bridger Hub's AMOLED display with a
+              large clock, local forecast, missed calls, and pulsing voicemail alerts.
+            </p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Features -->
+    <section id="features">
+      <div class="wrap">
+        <div class="section-head">
+          <div class="section-kicker">Built for 24/7 Countertop Use</div>
+          <h2>Every detail designed like a dedicated appliance.</h2>
+          <p>
+            No clunky web wrappers, no battery-draining background bloat—just fast native Android components.
+          </p>
+        </div>
+
+        <div class="bento">
+          <div class="card span-2">
+            <div class="card-icon">📞</div>
+            <h3>Seamless Bluetooth HFP → Google Voice Handoff</h3>
+            <p>
+              Intercepts outgoing cordless handset calls via Android's Telecom <code>ConnectionService</code>,
+              wakes the screen and dismisses non-secure lockscreens in parallel during the 400ms HFP teardown window,
+              and verifies target digits before placing the call in Google Voice. Includes custom short-code mappings
+              for speed dials or local emergency numbers.
+            </p>
+            <div class="tag-row">
+              <span class="tag">~410ms Handoff</span>
+              <span class="tag">Custom Short Codes</span>
+              <span class="tag">Auto Drawer Dismissal</span>
+              <span class="tag">Scoped Accessibility</span>
+            </div>
+          </div>
+
+          <div class="card">
+            <div class="card-icon">🌙</div>
+            <h3>Night Mode &amp; Blackout</h3>
+            <p>
+              Automatically follows local <strong>Sunset – Sunrise</strong> or a custom schedule. Dims down to 1%,
+              pauses screen-edge and rear-LED flashes overnight, or blacks out to pure <code>#000000</code> AMOLED
+              (tap anywhere to peek for 20 seconds).
+            </p>
+          </div>
+
+          <div class="card">
+            <div class="card-icon">🛡️</div>
+            <h3>Engineered Against Burn-In</h3>
+            <p>
+              True black AMOLED background, softer OLED luminance, 60-second <code>±24px</code> pixel drift,
+              <strong>15-minute automatic Left ↔ Right layout flipping</strong>, and an ambient light sensor curve
+              capped at 60% max daytime brightness.
+            </p>
+          </div>
+
+          <div class="card">
+            <div class="card-icon">🌤️</div>
+            <h3>Live Weather &amp; 4-Day Forecast</h3>
+            <p>
+              Keyless Open-Meteo integration shows current weather, High / Low, and crisp vector sunrise &amp; sunset times.
+              Tap the weather line for an in-Hub <strong>Next 12 Hours + 4-Day Outlook</strong> without leaving the Screen Saver.
+            </p>
+          </div>
+
+          <div class="card">
+            <div class="card-icon">✨</div>
+            <h3>Visual Voicemail &amp; 45-Level LED</h3>
+            <p>
+              Tap the Voicemail or Missed Calls tiles to read transcripts, copy-free formatted caller numbers, call back,
+              or dismiss notifications remotely—plus optional hardware-dimmed rear camera flash LED pulses.
+            </p>
+          </div>
+
+          <div class="card span-2">
+            <div class="card-icon">⚡</div>
+            <h3>24/7 Health &amp; Disconnect Safeguards</h3>
+            <p>
+              Never discover your home phone went offline when you go to make a call. Bridger Hub immediately surfaces a
+              banner if the USB-C charger is unplugged, battery drops ≤20%, Bluetooth disconnects, or Wi-Fi goes down—and
+              plays a gentle notification chime if a critical outage lasts longer than 2 minutes (silenced during Night Mode).
+            </p>
+            <div class="tag-row">
+              <span class="tag">Unplugged Power Alert</span>
+              <span class="tag">BT &amp; Wi-Fi Watchdog</span>
+              <span class="tag">Tap-to-Silence Banner</span>
+              <span class="tag">4×2 Home Widget</span>
+            </div>
+          </div>
+
+          <div class="card">
+            <div class="card-icon">🔒</div>
+            <h3>Private by Architecture</h3>
+            <p>
+              Zero third-party libraries, zero analytics, zero inbound servers, and <code>allowBackup="false"</code>.
+              Your calls, transcripts, and short codes never leave your phone.
+            </p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Specs -->
+    <section id="privacy" style="padding-top: 24px;">
+      <div class="wrap">
+        <div class="specs-bar">
+          <div>
+            <div class="spec-val">0</div>
+            <div class="spec-lbl">Third-Party Dependencies</div>
+          </div>
+          <div>
+            <div class="spec-val">2.3 MB</div>
+            <div class="spec-lbl">Signed Release APK</div>
+          </div>
+          <div>
+            <div class="spec-val">Android 14+</div>
+            <div class="spec-lbl">minSdk 34 · targetSdk 37</div>
+          </div>
+          <div>
+            <div class="spec-val">100% Local</div>
+            <div class="spec-lbl">Only Keyless Weather GET</div>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <div class="wrap footer-inner">
+      <div class="brand">
+        <img src="assets/logo.svg" alt="Bridger Hub" />
+        <span>Bridger Hub</span>
+      </div>
+      <div>Built in pure Kotlin for dedicated Android countertop home-phone hubs.</div>
+      <div>
+        <a href="https://github.com/warnellw/bridger-hub" target="_blank" rel="noopener" style="color: var(--peach);">
+          GitHub Repository →
+        </a>
+      </div>
+    </div>
+  </footer>
+
+  <script>
+    const accents = {
+      amber: { stroke: '#F59E0B', fill: '#3D2004', count: '#FCD34D', label: '#FDE68A' },
+      coral: { stroke: '#FC5C4F', fill: '#3C0E18', count: '#FDB689', label: '#FFDCC4' },
+      cyan:  { stroke: '#06B6D4', fill: '#06303B', count: '#67E8F9', label: '#A5F3FC' },
+    };
+
+    const phoneBezel = document.getElementById('phoneBezel');
+    const phoneScreen = document.getElementById('phoneScreen');
+    const hubContent = document.getElementById('hubContent');
+    const hubStatus = document.getElementById('hubStatus');
+    const hubTime = document.getElementById('hubTime');
+    const hubAmPm = document.getElementById('hubAmPm');
+    const hubDate = document.getElementById('hubDate');
+    const hubOverlay = document.getElementById('hubOverlay');
+    const overlayCard = document.getElementById('overlayCard');
+    const overlayTitle = document.getElementById('overlayTitle');
+    const overlayBody = document.getElementById('overlayBody');
+    const btnOrient = document.getElementById('btnOrient');
+    const btnFlip = document.getElementById('btnFlip');
+    const btnNight = document.getElementById('btnNight');
+
+    let currentAccent = 'amber';
+
+    function updateClock() {
+      const now = new Date();
+      let h = now.getHours();
+      const m = String(now.getMinutes()).padStart(2, '0');
+      const ampm = h >= 12 ? 'PM' : 'AM';
+      h = h % 12 || 12;
+      hubTime.textContent = `${h}:${m}`;
+      hubAmPm.textContent = ampm;
+      hubDate.textContent = now.toLocaleDateString('en-US', {
+        weekday: 'short',
+        month: 'short',
+        day: 'numeric',
+      });
+    }
+    updateClock();
+    setInterval(updateClock, 15000);
+
+    function applyAccent(key) {
+      currentAccent = key;
+      const a = accents[key];
+      phoneScreen.style.setProperty('--hub-stroke', a.stroke);
+      phoneScreen.style.setProperty('--hub-fill', a.fill);
+      phoneScreen.style.setProperty('--hub-count', a.count);
+      phoneScreen.style.setProperty('--hub-label', a.label);
+      document.querySelectorAll('[data-accent]').forEach(btn => {
+        btn.classList.toggle('active', btn.dataset.accent === key);
+      });
+    }
+
+    document.querySelectorAll('[data-accent]').forEach(btn => {
+      btn.addEventListener('click', () => applyAccent(btn.dataset.accent));
+    });
+
+    btnOrient.addEventListener('click', () => {
+      const isPortrait = phoneBezel.classList.toggle('portrait');
+      btnOrient.textContent = isPortrait ? 'Switch to Landscape' : 'Switch to Portrait';
+      btnOrient.classList.toggle('active', isPortrait);
+    });
+
+    btnFlip.addEventListener('click', () => {
+      hubContent.style.opacity = '0';
+      setTimeout(() => {
+        const flipped = hubContent.classList.toggle('flipped');
+        btnFlip.classList.toggle('active', flipped);
+        hubContent.style.opacity = '';
+      }, 220);
+    });
+
+    btnNight.addEventListener('click', () => {
+      const on = phoneScreen.classList.toggle('night-mode');
+      btnNight.classList.toggle('active', on);
+      hubStatus.textContent = on ? 'KX-TG76 · Wi-Fi Online · Night' : 'KX-TG76 · Wi-Fi Online';
+    });
+
+    document.getElementById('vmTile').addEventListener('click', () => {
+      const a = accents[currentAccent];
+      overlayCard.style.setProperty('--overlay-stroke', a.stroke);
+      overlayTitle.textContent = 'VOICEMAILS (1)';
+      overlayTitle.style.color = a.count;
+      overlayBody.innerHTML = `
+        <div class="vm-item">
+          <div class="vm-item-top">
+            <span>Mom</span>
+            <span style="color:#94A3B8;font-size:0.82rem;font-weight:500;">11:42 AM</span>
+          </div>
+          <div class="vm-item-phone">+1 (555) 234-5678</div>
+          <div class="vm-item-body">
+            "Hey! Just calling to check if you're still coming over for dinner around six tonight. Give me a ring back on the home phone when you get a chance!"
+          </div>
+        </div>
+      `;
+      hubOverlay.classList.add('open');
+    });
+
+    document.getElementById('weatherBtn').addEventListener('click', () => {
+      overlayCard.style.setProperty('--overlay-stroke', '#38BDF8');
+      overlayTitle.textContent = 'WEATHER · PORTLAND, OREGON';
+      overlayTitle.style.color = '#7DD3FC';
+      overlayBody.innerHTML = `
+        <div style="color:#CBD5E1;font-size:0.9rem;margin-bottom:8px;">
+          <strong style="color:#F8FAFC;font-size:1.15rem;">☁ 42°F</strong> · Cloudy · Feels 34° · 42° / 32°
+        </div>
+        <div class="forecast-strip">
+          <div class="f-slot"><div class="f-t">2 PM</div><div class="f-i">☁</div><div class="f-v">42°</div></div>
+          <div class="f-slot"><div class="f-t">4 PM</div><div class="f-i">🌦</div><div class="f-v">41°</div></div>
+          <div class="f-slot"><div class="f-t">6 PM</div><div class="f-i">☁</div><div class="f-v">40°</div></div>
+          <div class="f-slot"><div class="f-t">8 PM</div><div class="f-i">☁</div><div class="f-v">38°</div></div>
+          <div class="f-slot"><div class="f-t">10 PM</div><div class="f-i">☁</div><div class="f-v">37°</div></div>
+          <div class="f-slot"><div class="f-t">12 AM</div><div class="f-i">🌙</div><div class="f-v">35°</div></div>
+        </div>
+        <div class="f-daily">
+          <div class="f-day-row"><strong>Today</strong><span>🌦 Drizzle</span><strong>42° / 32°</strong></div>
+          <div class="f-day-row"><strong>Mon</strong><span>☁ Cloudy</span><strong>40° / 31°</strong></div>
+          <div class="f-day-row"><strong>Tue</strong><span>🌦 Drizzle · 💧31%</span><strong>45° / 32°</strong></div>
+          <div class="f-day-row"><strong>Wed</strong><span>🌧 Rain · 💧91%</span><strong>57° / 40°</strong></div>
+        </div>
+      `;
+      hubOverlay.classList.add('open');
+    });
+
+    document.getElementById('overlayClose').addEventListener('click', () => {
+      hubOverlay.classList.remove('open');
+    });
+
+    applyAccent('amber');
+  </script>
+</body>
+</html>
