@@ -1,0 +1,45 @@
+<?xml version="1.0" encoding="utf-8"?>
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="108dp"
+    android:height="108dp"
+    android:viewportWidth="1254"
+    android:viewportHeight="1254">
+
+    <group
+        android:pivotX="623"
+        android:pivotY="625"
+        android:scaleX="0.68"
+        android:scaleY="0.68"
+        android:translateX="4"
+        android:translateY="2">
+
+        <!-- Handset span -->
+        <path
+            android:fillColor="#FDB689"
+            android:pathData="M623,365 C334,365 115,574 115,782 C115,849 148,885 207,885 H349 C408,885 434,848 434,790 C434,716 389,676 321,676 C284,676 276,656 296,620 C359,523 488,454 623,454 C758,454 887,523 950,620 C970,656 962,676 925,676 C857,676 812,716 812,790 C812,848 838,885 897,885 H1039 C1098,885 1131,849 1131,782 C1131,574 912,365 623,365 Z" />
+
+        <!-- Inner bridge arch -->
+        <path
+            android:fillColor="#FC5C4F"
+            android:pathData="M337,619 C405,534 510,486 623,486 C736,486 841,534 909,619 C934,650 894,681 868,653 C805,582 723,543 623,543 C523,543 441,582 378,653 C352,681 312,650 337,619 Z" />
+
+        <!-- Clock face -->
+        <path
+            android:fillColor="#FED13F"
+            android:pathData="M469,729 A152,154 0 1,0 773,729 A152,154 0 1,0 469,729 Z" />
+
+        <!-- Clock hands -->
+        <path
+            android:fillColor="#00000000"
+            android:pathData="M540,677 L621,733 L720,674"
+            android:strokeColor="#320224"
+            android:strokeLineCap="round"
+            android:strokeLineJoin="round"
+            android:strokeWidth="32" />
+
+        <!-- Clock pivot -->
+        <path
+            android:fillColor="#320224"
+            android:pathData="M599,733 A22,22 0 1,0 643,733 A22,22 0 1,0 599,733 Z" />
+    </group>
+</vector>

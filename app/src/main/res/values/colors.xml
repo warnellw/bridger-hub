@@ -1,0 +1,32 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <color name="surface_bg">#FAF4F6</color>
+    <color name="surface_card">#FFFFFF</color>
+    <color name="surface_card_stroke">#EADCE2</color>
+    <color name="surface_tile">#F6ECEF</color>
+    <color name="surface_input">#FDF9FA</color>
+
+    <color name="primary">#6E1449</color>
+    <color name="primary_pressed">#4F0A33</color>
+    <color name="primary_container">#FFE3D3</color>
+    <color name="on_primary">#FFFFFF</color>
+    <color name="on_primary_container">#320224</color>
+
+    <color name="text_primary">#220F1B</color>
+    <color name="text_secondary">#664E5D</color>
+    <color name="text_hint">#99818F</color>
+
+    <color name="status_ok_bg">#DCF5E7</color>
+    <color name="status_ok_text">#0D6E3B</color>
+    <color name="status_warn_bg">#FDE8E8</color>
+    <color name="status_warn_text">#B42318</color>
+    <color name="status_neutral_bg">#EFE2E8</color>
+    <color name="status_neutral_text">#5A4251</color>
+
+    <color name="danger_bg">#FDE8E8</color>
+    <color name="danger_text">#B42318</color>
+
+    <color name="terminal_bg">#1A0E16</color>
+    <color name="terminal_text">#FDE2C8</color>
+    <color name="divider">#EADCE2</color>
+</resources>

@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">Bridger Hub</string>
+    <string name="app_subtitle">Home Phone &amp; Smart Display</string>
+    <string name="phone_account_label">Bridger Hub</string>
+    <string name="accessibility_service_label">Bridger Hub Auto-Dial</string>
+    <string name="accessibility_service_description">Automatically taps the Call button in Google Voice during an active Bluetooth-to-Google-Voice handoff.</string>
+    <string name="voicemail_listener_label">Bridger Hub Voicemail Alert</string>
+    <string name="dream_service_label">Bridger Hub</string>
+    <string name="widget_description">Live status of Bridger Hub, Bluetooth HFP, Wi-Fi, voicemails, and last bridged call.</string>
+</resources>

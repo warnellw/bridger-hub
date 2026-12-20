@@ -1,0 +1,149 @@
+<?xml version="1.0" encoding="utf-8"?>
+<manifest xmlns:android="http://schemas.android.com/apk/res/android">
+
+    <!-- Grants BAL exemption on Android 17 and allows reliable background launch -->
+    <uses-permission android:name="android.permission.SYSTEM_ALERT_WINDOW" />
+    <!-- Allows waking screen briefly when initiating handoff while screen is off -->
+    <uses-permission android:name="android.permission.WAKE_LOCK" />
+    <!-- Allows one-tap request for battery optimization exemption -->
+    <uses-permission android:name="android.permission.REQUEST_IGNORE_BATTERY_OPTIMIZATIONS" />
+    <!-- Allows querying our own PhoneAccount enabled status on Android 17 -->
+    <uses-permission android:name="android.permission.READ_PHONE_NUMBERS" />
+    <!-- Live Bluetooth HFP status for dashboard and home screen widget -->
+    <uses-permission android:name="android.permission.BLUETOOTH_CONNECT" />
+    <!-- Live Wi-Fi connectivity status for dashboard and home screen widget -->
+    <uses-permission android:name="android.permission.ACCESS_NETWORK_STATE" />
+    <!-- Optional keyless Open-Meteo weather fetch for Always-On Hub Display -->
+    <uses-permission android:name="android.permission.INTERNET" />
+    <!-- Re-register PhoneAccount and refresh widget after device reboot -->
+    <uses-permission android:name="android.permission.RECEIVE_BOOT_COMPLETED" />
+
+    <!-- Package visibility for Google Voice -->
+    <queries>
+        <package android:name="com.google.android.apps.googlevoice" />
+        <intent>
+            <action android:name="android.intent.action.DIAL" />
+            <data android:scheme="tel" />
+        </intent>
+    </queries>
+
+    <application
+        android:allowBackup="false"
+        android:icon="@mipmap/ic_launcher"
+        android:label="@string/app_name"
+        android:roundIcon="@mipmap/ic_launcher_round"
+        android:supportsRtl="true"
+        android:theme="@style/AppTheme">
+
+        <activity
+            android:name=".MainActivity"
+            android:exported="true"
+            android:launchMode="singleTask">
+            <intent-filter>
+                <action android:name="android.intent.action.MAIN" />
+                <category android:name="android.intent.category.LAUNCHER" />
+            </intent-filter>
+        </activity>
+
+        <!-- Lightweight translucent trampoline to wake screen and fire Google Voice ACTION_DIAL -->
+        <activity
+            android:name=".WakeTrampolineActivity"
+            android:excludeFromRecents="true"
+            android:exported="false"
+            android:launchMode="singleInstance"
+            android:noHistory="true"
+            android:showWhenLocked="true"
+            android:taskAffinity=""
+            android:theme="@style/TrampolineTheme"
+            android:turnScreenOn="true" />
+
+        <!-- Fullscreen AMOLED Nest Hub-style Always-On Display activity -->
+        <activity
+            android:name=".HubDisplayActivity"
+            android:configChanges="orientation|screenSize|screenLayout|keyboardHidden"
+            android:exported="false"
+            android:launchMode="singleTask"
+            android:screenOrientation="fullSensor"
+            android:showWhenLocked="true"
+            android:theme="@style/HubTheme" />
+
+        <!-- Built-in Android Screen Saver (DreamService) for automatic charging Always-On Display -->
+        <service
+            android:name=".BridgeDreamService"
+            android:exported="true"
+            android:icon="@mipmap/ic_launcher"
+            android:label="@string/dream_service_label"
+            android:permission="android.permission.BIND_DREAM_SERVICE">
+            <intent-filter>
+                <action android:name="android.service.dreams.DreamService" />
+                <category android:name="android.intent.category.DEFAULT" />
+            </intent-filter>
+            <meta-data
+                android:name="android.service.dream"
+                android:resource="@xml/bridge_dream_info" />
+        </service>
+
+        <!-- System-managed Telecom ConnectionService for intercepting Bluetooth HFP dial intents -->
+        <service
+            android:name=".BridgeConnectionService"
+            android:exported="true"
+            android:label="@string/phone_account_label"
+            android:permission="android.permission.BIND_TELECOM_CONNECTION_SERVICE">
+            <intent-filter>
+                <action android:name="android.telecom.ConnectionService" />
+            </intent-filter>
+        </service>
+
+        <!-- AccessibilityService scoped strictly to Google Voice for auto-tapping Call -->
+        <service
+            android:name=".VoiceClickAccessibilityService"
+            android:exported="false"
+            android:label="@string/accessibility_service_label"
+            android:permission="android.permission.BIND_ACCESSIBILITY_SERVICE">
+            <intent-filter>
+                <action android:name="android.accessibilityservice.AccessibilityService" />
+            </intent-filter>
+            <meta-data
+                android:name="android.accessibilityservice"
+                android:resource="@xml/accessibility_service_config" />
+        </service>
+
+        <!-- NotificationListenerService watching Google Voice voicemail notifications -->
+        <service
+            android:name=".VoicemailNotificationListener"
+            android:exported="false"
+            android:label="@string/voicemail_listener_label"
+            android:permission="android.permission.BIND_NOTIFICATION_LISTENER_SERVICE">
+            <intent-filter>
+                <action android:name="android.service.notification.NotificationListenerService" />
+            </intent-filter>
+        </service>
+
+        <!-- Home Screen Status Widget -->
+        <receiver
+            android:name=".BridgeStatusWidgetProvider"
+            android:exported="true"
+            android:label="@string/app_name">
+            <intent-filter>
+                <action android:name="android.appwidget.action.APPWIDGET_UPDATE" />
+                <action android:name="com.local.bridgerhub.ACTION_REFRESH_WIDGET" />
+            </intent-filter>
+            <meta-data
+                android:name="android.appwidget.provider"
+                android:resource="@xml/bridge_status_widget_info" />
+        </receiver>
+
+        <!-- Tracks Bluetooth HFP connect/disconnect and boot events -->
+        <receiver
+            android:name=".SystemStateReceiver"
+            android:exported="true">
+            <intent-filter>
+                <action android:name="android.bluetooth.headset.profile.action.CONNECTION_STATE_CHANGED" />
+                <action android:name="android.bluetooth.adapter.action.STATE_CHANGED" />
+                <action android:name="android.intent.action.BOOT_COMPLETED" />
+            </intent-filter>
+        </receiver>
+
+    </application>
+
+</manifest>
