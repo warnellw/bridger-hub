@@ -1,4 +1,7 @@
-# Bridger Hub
+<h1>
+  <img src="assets/logo.svg" width="44" height="44" align="absmiddle" alt="Bridger Hub logo" />
+  &nbsp;Bridger Hub
+</h1>
 
 **Bridger Hub** turns a dedicated Android phone paired with a Bluetooth Link2Cell cordless base station (such as a Panasonic `KX-TG` system) into a **24/7 smart countertop home-phone hub and Google Voice bridge**.
 

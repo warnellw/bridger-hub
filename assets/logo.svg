@@ -1,0 +1,35 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1254" height="1254" viewBox="0 0 1254 1254" role="img" aria-labelledby="title">
+  <title id="title">Bridger Hub — Span Clock</title>
+  <rect id="background" width="1254" height="1254" rx="260" ry="260" fill="#320224"/>
+  <g id="symbol">
+    <path id="handset" fill="#FDB689" d="
+      M623 365
+      C334 365 115 574 115 782
+      C115 849 148 885 207 885
+      H349
+      C408 885 434 848 434 790
+      C434 716 389 676 321 676
+      C284 676 276 656 296 620
+      C359 523 488 454 623 454
+      C758 454 887 523 950 620
+      C970 656 962 676 925 676
+      C857 676 812 716 812 790
+      C812 848 838 885 897 885
+      H1039
+      C1098 885 1131 849 1131 782
+      C1131 574 912 365 623 365 Z"/>
+    <path id="bridge" fill="#FC5C4F" d="
+      M337 619
+      C405 534 510 486 623 486
+      C736 486 841 534 909 619
+      C934 650 894 681 868 653
+      C805 582 723 543 623 543
+      C523 543 441 582 378 653
+      C352 681 312 650 337 619 Z"/>
+    <g id="clock">
+      <ellipse id="face" cx="621" cy="729" rx="152" ry="154" fill="#FED13F"/>
+      <path id="hands" d="M540 677 L621 733 L720 674" fill="none" stroke="#320224" stroke-width="32" stroke-linejoin="round" stroke-linecap="round"/>
+      <circle id="pivot" cx="621" cy="733" r="22" fill="#320224"/>
+    </g>
+  </g>
+</svg>
