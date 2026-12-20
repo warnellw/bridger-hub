@@ -1,5 +1,6 @@
 # Local Android SDK & machine-specific config
 local.properties
+.env.release
 
 # Gradle & build outputs
 .gradle/
