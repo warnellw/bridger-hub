@@ -20,7 +20,7 @@
             android:layout_weight="1"
             android:ellipsize="end"
             android:maxLines="1"
-            android:text="Wesley Warnell"
+            android:text="Alex Rivera"
             android:textColor="#F8FAFC"
             android:textSize="18sp"
             android:textStyle="bold" />
@@ -41,7 +41,7 @@
         android:layout_height="wrap_content"
         android:layout_marginTop="3dp"
         android:fontFamily="monospace"
-        android:text="(517) 555-0100"
+        android:text="(555) 234-5678"
         android:textColor="#7DD3FC"
         android:textSize="14sp"
         android:visibility="gone" />

@@ -3,6 +3,8 @@
   &nbsp;Bridger Hub
 </h1>
 
+**[Live Product Page &amp; Interactive Preview](https://warnellw.github.io/bridger-hub/)** · **[Download v1.0.0 APK](https://github.com/warnellw/bridger-hub/releases/tag/v1.0.0)**
+
 **Bridger Hub** turns a dedicated Android phone paired with a Bluetooth Link2Cell cordless base station (such as a Panasonic `KX-TG` system) into a **24/7 smart countertop home-phone hub and Google Voice bridge**.
 
 Built in pure Kotlin with **zero third-party or AndroidX dependencies** (`minSdk 34`, `compileSdk`/`targetSdk 37`).
