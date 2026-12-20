@@ -70,7 +70,8 @@ data class BridgeStatusSnapshot(
 }
 
 object SystemStatusMonitor {
-    private val lastCallTimeFormat = SimpleDateFormat("h:mm a", Locale.US)
+    private val lastCallTimeFormat12 = SimpleDateFormat("h:mm a", Locale.US)
+    private val lastCallTimeFormat24 = SimpleDateFormat("HH:mm", Locale.US)
 
     fun capture(context: Context): BridgeStatusSnapshot {
         val appContext = context.applicationContext
@@ -107,7 +108,10 @@ object SystemStatusMonitor {
 
         val (wifiConnected, wifiValidated) = queryWifiState(appContext)
         val (batteryPct, isCharging) = queryBatteryState(appContext)
-        val lastCallSummary = formatLastCall(BridgeState.getLastCall(appContext))
+        val lastCallSummary = formatLastCall(
+            BridgeState.getLastCall(appContext),
+            BridgeState.isHubUse24Hour(appContext),
+        )
         val vm = BridgeState.getVoicemailInfo(appContext)
         val vmBanner = formatVoicemailBanner(vm)
 
@@ -243,9 +247,9 @@ object SystemStatusMonitor {
         return hasWifi to (hasWifi && validated)
     }
 
-    private fun formatLastCall(info: LastCallInfo?): String {
+    private fun formatLastCall(info: LastCallInfo?, use24h: Boolean): String {
         if (info == null) return "No calls yet"
-        val timeStr = lastCallTimeFormat.format(Date(info.timestampMs))
+        val timeStr = (if (use24h) lastCallTimeFormat24 else lastCallTimeFormat12).format(Date(info.timestampMs))
         return if (!info.shortCode.isNullOrBlank()) {
             "${info.shortCode} -> ${info.number} · $timeStr"
         } else {

@@ -7,7 +7,6 @@
     <color name="surface_input">#170E14</color>
 
     <color name="primary">#FDB689</color>
-    <color name="primary_pressed">#F09E6B</color>
     <color name="primary_container">#481B34</color>
     <color name="on_primary">#320224</color>
     <color name="on_primary_container">#FFE0CC</color>
