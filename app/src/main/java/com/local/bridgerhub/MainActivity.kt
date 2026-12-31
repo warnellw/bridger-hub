@@ -78,6 +78,8 @@ class MainActivity : Activity() {
     private lateinit var labelFlashInterval: TextView
     private lateinit var seekFlashInterval: SeekBar
 
+    private lateinit var statusHubScreenSaver: TextView
+    private lateinit var statusHubScreenSaverHint: TextView
     private lateinit var switchHubAutoBrightness: Switch
     private lateinit var hubManualBrightnessContainer: View
     private lateinit var labelHubBrightness: TextView
@@ -116,6 +118,7 @@ class MainActivity : Activity() {
     private lateinit var statusBattery: TextView
     private lateinit var statusLockScreen: TextView
     private lateinit var statusNotificationAccess: TextView
+    private lateinit var statusScreenSaver: TextView
     private lateinit var statusGoogleVoice: TextView
 
     private lateinit var inputShortCode: EditText
@@ -186,6 +189,8 @@ class MainActivity : Activity() {
         labelFlashInterval = findViewById(R.id.labelFlashInterval)
         seekFlashInterval = findViewById(R.id.seekFlashInterval)
 
+        statusHubScreenSaver = findViewById(R.id.statusHubScreenSaver)
+        statusHubScreenSaverHint = findViewById(R.id.statusHubScreenSaverHint)
         switchHubAutoBrightness = findViewById(R.id.switchHubAutoBrightness)
         hubManualBrightnessContainer = findViewById(R.id.hubManualBrightnessContainer)
         labelHubBrightness = findViewById(R.id.labelHubBrightness)
@@ -224,6 +229,7 @@ class MainActivity : Activity() {
         statusBattery = findViewById(R.id.statusBattery)
         statusLockScreen = findViewById(R.id.statusLockScreen)
         statusNotificationAccess = findViewById(R.id.statusNotificationAccess)
+        statusScreenSaver = findViewById(R.id.statusScreenSaver)
         statusGoogleVoice = findViewById(R.id.statusGoogleVoice)
 
         inputShortCode = findViewById(R.id.inputShortCode)
@@ -335,6 +341,10 @@ class MainActivity : Activity() {
                 Intent(Settings.ACTION_NOTIFICATION_LISTENER_SETTINGS),
                 "Notification Access",
             )
+        }
+
+        findViewById<View>(R.id.btnScreenSaver).setOnClickListener {
+            openScreenSaverSettings()
         }
 
         findViewById<View>(R.id.btnAddShortCode).setOnClickListener {
@@ -554,6 +564,10 @@ class MainActivity : Activity() {
             statusNotificationAccess.setBackgroundResource(R.drawable.bg_pill_neutral)
             statusNotificationAccess.setTextColor(getColor(R.color.status_neutral_text))
         }
+        val ss = snapshot.screenSaverStatus
+        setPill(statusScreenSaver, ss.pillLabel, ss.isReady)
+        setPill(statusHubScreenSaver, ss.pillLabel, ss.isReady)
+        statusHubScreenSaverHint.text = ss.hintText
         setPill(statusGoogleVoice, if (snapshot.googleVoiceInstalled) "INSTALLED" else "MISSING", snapshot.googleVoiceInstalled)
 
         renderWeatherPreview()
@@ -704,9 +718,7 @@ class MainActivity : Activity() {
         }
 
         findViewById<View>(R.id.btnDreamSettings).setOnClickListener {
-            if (!openSettingsIntent(Intent(Settings.ACTION_DREAM_SETTINGS), "Screen Saver Settings")) {
-                openSettingsIntent(Intent(Settings.ACTION_DISPLAY_SETTINGS), "Display Settings")
-            }
+            openScreenSaverSettings()
         }
 
         val edgePulseEnabled = BridgeState.isHubScreenPulseEnabled(this)
@@ -1030,6 +1042,12 @@ class MainActivity : Activity() {
             statusWeatherPreview.text = "$symbol $temp · ${info.condition}$hiLo (${info.locationName})"
         } else {
             statusWeatherPreview.text = "Location: $query (tap Save to refresh)"
+        }
+    }
+
+    private fun openScreenSaverSettings() {
+        if (!openSettingsIntent(Intent(Settings.ACTION_DREAM_SETTINGS), "Screen Saver Settings")) {
+            openSettingsIntent(Intent(Settings.ACTION_DISPLAY_SETTINGS), "Display Settings")
         }
     }
 

@@ -19,6 +19,18 @@ import java.text.SimpleDateFormat
 import java.util.Date
 import java.util.Locale
 
+enum class ScreenSaverStatus(
+    val pillLabel: String,
+    val isReady: Boolean,
+    val hintText: String,
+) {
+    ACTIVE("ACTIVE", true, "Auto-launches Bridger Hub while charging"),
+    OFF("OFF", false, "Turn on \"Use screen saver\" in Android Settings"),
+    NOT_SELECTED("NOT SET", false, "Select Bridger Hub as your Screen Saver"),
+    NOT_ON_CHARGE("ON DOCK", false, "Set \"When to start\" to While charging"),
+    UNKNOWN("CHECK", false, "Tap Settings to verify Screen Saver"),
+}
+
 data class BridgeStatusSnapshot(
     val callingAccountEnabled: Boolean,
     val accessibilityEnabled: Boolean,
@@ -26,6 +38,7 @@ data class BridgeStatusSnapshot(
     val batteryUnrestricted: Boolean,
     val deviceUnsecured: Boolean,
     val notificationListenerEnabled: Boolean,
+    val screenSaverStatus: ScreenSaverStatus,
     val googleVoiceInstalled: Boolean,
     val bluetoothPermissionGranted: Boolean,
     val bluetoothEnabled: Boolean,
@@ -84,6 +97,7 @@ object SystemStatusMonitor {
         val km = appContext.getSystemService(KeyguardManager::class.java)
         val deviceUnsecured = km?.isDeviceSecure != true
         val notificationListenerEnabled = isNotificationListenerEnabled(appContext)
+        val screenSaverStatus = queryScreenSaverStatus(appContext)
         val googleVoiceInstalled = isGoogleVoiceInstalled(appContext)
 
         val btPermGranted = appContext.checkSelfPermission(Manifest.permission.BLUETOOTH_CONNECT) ==
@@ -122,6 +136,7 @@ object SystemStatusMonitor {
             batteryUnrestricted = batteryUnrestricted,
             deviceUnsecured = deviceUnsecured,
             notificationListenerEnabled = notificationListenerEnabled,
+            screenSaverStatus = screenSaverStatus,
             googleVoiceInstalled = googleVoiceInstalled,
             bluetoothPermissionGranted = btPermGranted,
             bluetoothEnabled = btEnabled,
@@ -202,6 +217,31 @@ object SystemStatusMonitor {
         val expectedShort = ComponentName(context, VoicemailNotificationListener::class.java).flattenToShortString()
         return enabledListeners.split(':').any { entry ->
             entry.equals(expectedFull, ignoreCase = true) || entry.equals(expectedShort, ignoreCase = true)
+        }
+    }
+
+    fun queryScreenSaverStatus(context: Context): ScreenSaverStatus {
+        return try {
+            val cr = context.contentResolver
+            val enabled = Settings.Secure.getInt(cr, "screensaver_enabled", 0) == 1
+            if (!enabled) return ScreenSaverStatus.OFF
+
+            val components = Settings.Secure.getString(cr, "screensaver_components").orEmpty()
+            val expectedFull = ComponentName(context, BridgeDreamService::class.java).flattenToString()
+            val expectedShort = ComponentName(context, BridgeDreamService::class.java).flattenToShortString()
+            val isSelected = components.split(',').any { entry ->
+                val trimmed = entry.trim()
+                trimmed.equals(expectedFull, ignoreCase = true) ||
+                    trimmed.equals(expectedShort, ignoreCase = true)
+            }
+            if (!isSelected) return ScreenSaverStatus.NOT_SELECTED
+
+            val activateOnSleep = Settings.Secure.getInt(cr, "screensaver_activate_on_sleep", 0) == 1
+            if (!activateOnSleep) return ScreenSaverStatus.NOT_ON_CHARGE
+
+            ScreenSaverStatus.ACTIVE
+        } catch (_: Throwable) {
+            ScreenSaverStatus.UNKNOWN
         }
     }
 
