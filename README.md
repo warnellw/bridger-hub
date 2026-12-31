@@ -3,7 +3,7 @@
   &nbsp;Bridger Hub
 </h1>
 
-**[Live Product Page &amp; Interactive Preview](https://warnellw.github.io/bridger-hub/)** · **[Download v1.0.0 APK](https://github.com/warnellw/bridger-hub/releases/tag/v1.0.0)**
+**[Live Product Page &amp; Interactive Preview](https://warnellw.github.io/bridger-hub/)** · **[Download Latest APK (v1.0.1)](https://github.com/warnellw/bridger-hub/releases/latest)**
 
 **Bridger Hub** turns a dedicated Android phone paired with a Bluetooth Link2Cell cordless base station (such as a Panasonic `KX-TG` system) into a **24/7 smart countertop home-phone hub and Google Voice bridge**.
 
@@ -90,6 +90,8 @@ adb shell dumpsys deviceidle whitelist +com.local.bridgerhub
 adb shell settings put secure enabled_accessibility_services com.local.bridgerhub/com.local.bridgerhub.VoiceClickAccessibilityService
 adb shell settings put secure accessibility_enabled 1
 adb shell cmd notification allow_listener com.local.bridgerhub/com.local.bridgerhub.VoicemailNotificationListener
+adb shell settings put secure screensaver_enabled 1
+adb shell settings put secure screensaver_activate_on_sleep 1
 adb shell settings put secure screensaver_components com.local.bridgerhub/com.local.bridgerhub.BridgeDreamService
 ```
 
